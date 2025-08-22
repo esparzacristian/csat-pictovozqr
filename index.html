@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Infografía Interactiva | Encuesta PictoVoz QR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-1:#003F5C; --brand-2:#58508D; --brand-3:#BC5090; --brand-4:#FF6361; --brand-5:#FFA600;
+    }
+    html,body{font-family:'Inter',sans-serif;background:#f8fafc}
+    .glass{background:rgba(255,255,255,.85);backdrop-filter: blur(8px);}
+    .card{
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,.15);
+    }
+    .chart-wrap{position:relative;height:340px}
+    @media(min-width:1024px){.chart-wrap{height:420px}}
+    .tag-cloud span{
+      display:inline-block;margin:.35rem .5rem; padding:.25rem .5rem;
+      border-radius:.75rem; background:#fff; box-shadow:0 4px 14px -6px rgba(0,0,0,.18);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .tag-cloud span:hover{ transform:scale(1.08); box-shadow:0 10px 25px -10px rgba(0,0,0,.25);}
+    .kpi:hover .kpi-number{
+      transform:scale(1.03);
+    }
+  </style>
+</head>
+<body class="text-gray-800">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b">
+    <nav class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      
+      <!-- Logo en lugar de texto -->
+      <a href="#inicio" class="flex items-center">
+        <img src="logo.png" alt="Logo PictoVoz QR" class="h-10 w-auto">
+      </a>
+      
+      <!-- Menú de navegación -->
+      <div class="hidden md:flex gap-6 text-sm">
+        <a href="#perfil" class="hover:text-[var(--brand-3)] transition">Perfil</a>
+        <a href="#usabilidad" class="hover:text-[var(--brand-3)] transition">Facilidad</a>
+        <a href="#utilidad" class="hover:text-[var(--brand-3)] transition">Utilidad & Precisión</a>
+        <a href="#experiencia" class="hover:text-[var(--brand-3)] transition">Experiencia</a>
+        <a href="#mejoras" class="hover:text-[var(--brand-3)] transition">Mejoras</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-10">
+    <!-- Hero -->
+    <section class="text-center mb-14">
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight">
+        Encuesta de Satisfacción <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--brand-4)] to-[var(--brand-1)]">PictoVoz QR</span>
+      </h1>
+      <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-2xl glass shadow card">
+        <span class="text-sm text-gray-600">Fuente: Informe basado en <strong>132</strong> respuestas obtenidas en cuestionario de satisfacción de uso de Pictovoz QR</span>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section id="perfil" class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-6">Indicadores Clave</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- KPIs generados -->
+      </div>
+    </section>
+
+    <!-- Edad -->
+    <section class="mb-16">
+      <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+        <div class="card glass rounded-2xl p-6">
+          <h3 class="text-xl font-bold mb-2">Distribución por Edad</h3>
+          <p class="text-sm text-gray-600 mb-4">Segmentación porcentual de las personas encuestadas.</p>
+          <div class="chart-wrap">
+            <canvas id="edadChart"></canvas>
+          </div>
+        </div>
+        <div class="card glass rounded-2xl p-6">
+          <h3 class="text-xl font-bold mb-2">Confusión al Usar</h3>
+          <p class="text-sm text-gray-600 mb-4">Frecuencia de momentos de confusión o pérdida al momento de usar la app.</p>
+          <div class="chart-wrap">
+            <canvas id="confusionChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Usabilidad -->
+    <section id="usabilidad" class="mb-16">
+      <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+        <div class="card glass rounded-2xl p-6">
+          <h3 class="text-xl font-bold mb-2">Facilidad de Uso</h3>
+          <p class="text-sm text-gray-600 mb-4">Percepción de la facilidad general al momento de usar la app.</p>
+          <div class="chart-wrap"><canvas id="facilidadChart"></canvas></div>
+        </div>
+        <div class="card glass rounded-2xl p-6">
+          <h3 class="text-xl font-bold mb-2">Claridad de Instrucciones</h3>
+          <p class="text-sm text-gray-600 mb-4">Qué tan claras fueron las indicaciones dentro de la plataforma.</p>
+          <div class="chart-wrap"><canvas id="claridadChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Utilidad & Precisión -->
+    <section id="utilidad" class="mb-16">
+      <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+        <div class="card glass rounded-2xl p-6">
+          <h3 class="text-xl font-bold mb-2">Utilidad del Sistema</h3>
+          <p class="text-sm text-gray-600 mb-4">¿Ayudó a encontrar destinos eficientemente?</p>
+          <div class="chart-wrap"><canvas id="utilidadChart"></canvas></div>
+        </div>
+        <div class="card glass rounded-2xl p-6">
+          <h3 class="text-xl font-bold mb-2">Precisión de Indicaciones</h3>
+          <p class="text-sm text-gray-600 mb-4">Satisfacción con la exactitud de rutas y ubicaciones.</p>
+          <div class="chart-wrap"><canvas id="precisionChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiencia general e Inclusión/Recomendación -->
+    <section id="experiencia" class="mb-16">
+      <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+        <div class="card glass rounded-2xl p-6 lg:col-span-1">
+          <h3 class="text-xl font-bold mb-2">Experiencia General</h3>
+          <p class="text-sm text-gray-600 mb-4">Valoración global de la app.</p>
+          <div class="chart-wrap"><canvas id="experienciaChart"></canvas></div>
+        </div>
+        <div class="card glass rounded-2xl p-6 lg:col-span-2">
+          <h3 class="text-xl font-bold mb-2">Inclusión y Recomendación</h3>
+          <p class="text-sm text-gray-600 mb-4">Percepción de inclusión y disposición a recomendar.</p>
+          <div class="chart-wrap"><canvas id="incluRecoChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mejoras (nube de palabras) -->
+    <section id="mejoras" class="mb-10">
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-4">Aspectos a Mejorar</h2>
+      <p class="text-sm text-gray-600 mb-6">Temas más mencionados en la respuesta abierta.</p>
+      <div class="tag-cloud">
+        <!-- tags here -->
+      </div>
+    </section>
+  </main>
+
+<footer class="bg-gray-100 text-center py-6 mt-12 text-sm text-gray-600">
+  <!-- Logo PictoVoz -->
+  <div class="mb-3">
+    <img src="logo.png" alt="Logo PictoVoz" class="mx-auto h-16">
+  </div>
+  <p>© 2025 PictoVoz – Encuesta de Satisfacción.</p>
+</footer>
+
+  <script>
+    const DATA = {"n": 132, "edad_pct": {"18-24 años": 28.0, "25-34 años": 16.7, "45-54 años": 15.9, "55-64 años": 15.9, "35-44 años": 15.2, "65 años o más": 7.6, "Menos de 18 años": 0.8}, "kpis": {"Facilidad de uso": 60.6, "Claridad de instrucciones": 78.0, "Utilidad del sistema": 73.5, "Inclusión percibida": 84.1, "Recomendaría": 81.8, "Nunca se confundió": 53.8}, "facilidad_pct": {"Fácil": 32.6, "Muy fácil": 28.0, "Neutral": 20.5, "Difícil": 12.9, "Muy difícil": 6.1}, "claridad_pct": {"Sí, muy claro": 46.2, "Sí, lo entendí con algo de esfuerzo": 31.8, "No, me costó entenderlo": 15.9, "No, fue muy confuso": 6.1}, "utilidad_pct": {"Muy útil": 45.5, "Algo útil": 28.0, "Poco útil": 19.7, "No útil": 6.8}, "precision_pct": {"Muy satisfecho/a": 41.7, "Satisfecho/a": 37.1, "Insatisfecho/a": 15.2, "Muy insatisfecho/a": 6.1}, "inclusiva_pct": {"Sí, definitivamente": 46.2, "En su mayoría": 37.9, "No mucho": 14.4, "No, para nada": 1.5}, "experiencia_pct": {"Buena": 38.6, "Excelente": 36.4, "Aceptable": 19.7, "Mala": 3.0, "Muy mala": 2.3}, "recomendar_pct": {"Sí, definitivamente": 46.2, "Sí, probablemente": 35.6, "No, probablemente no": 10.6, "No, para nada": 7.6}, "confusion_pct": {"No, nunca": 53.8, "Sí, una vez": 29.5, "Sí, varias veces": 16.7}, "tag_counts": {"letras más grandes": 18, "interacción en mapa": 13, "destino destacado": 23, "todo hablado (TTS)": 15, "seguridad edificio": 12, "alternativa a QR": 13, "sin comentarios": 38}, "max_tag": 38};
+
+    // KPIs
+    const kpiGrid = document.querySelector('#perfil .grid');
+    const kpiColors = ['var(--brand-1)','var(--brand-2)','var(--brand-3)','var(--brand-4)','var(--brand-5)','var(--brand-2)'];
+    Object.entries(DATA.kpis).forEach(([label, value], i) => {
+      const card = document.createElement('div');
+      card.className = 'card rounded-2xl glass p-6 kpi';
+      card.innerHTML = `
+        <div class="text-xs uppercase tracking-wide text-gray-500">${label}</div>
+        <div class="kpi-number text-5xl md:text-6xl font-black mt-2 mb-1" style="color:${kpiColors[i%kpiColors.length]}">${value}%</div>
+        <div class="text-sm text-gray-600">de las personas encuestadas </div>
+      `;
+      kpiGrid.appendChild(card);
+    });
+
+    const sharedOpts = {
+      responsive:true, maintainAspectRatio:false,
+      plugins: {
+        legend: { position:'bottom', labels: { padding:18 } },
+        tooltip: { enabled:true }
+      }, 
+      animation: { duration: 800 }
+    };
+
+    // Utilidad para crear barra horizontal
+    function hbar(ctx, labels, data) {
+      return new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{ label:'% de respuestas', data }]
+        },
+        options: {
+          ...sharedOpts,
+          indexAxis: 'y',
+          scales: {
+            x: { beginAtZero:true, max:100, ticks: { callback: v => v + '%' } }
+          }
+        }
+      });
+    }
+
+    // Edad (barra horizontal)
+    (function() {
+      const labels = Object.keys(DATA.edad_pct);
+      const data = Object.values(DATA.edad_pct);
+      hbar(document.getElementById('edadChart'), labels, data);
+    })();
+
+    // Confusión (doughnut)
+    (function() {
+      const labels = Object.keys(DATA.confusion_pct);
+      const data = Object.values(DATA.confusion_pct);
+      new Chart(document.getElementById('confusionChart'), {
+        type:'doughnut',
+        data: { labels, datasets:[{ data }] },
+        options: { ...sharedOpts }
+      });
+    })();
+
+    // Facilidad / Claridad / Utilidad / Precisión / Experiencia
+    const simpleBar = (id, source) => {
+      const labels = Object.keys(source);
+      const data = Object.values(source);
+      hbar(document.getElementById(id), labels, data);
+    };
+
+    simpleBar('facilidadChart', DATA.facilidad_pct);
+    simpleBar('claridadChart', DATA.claridad_pct);
+    simpleBar('utilidadChart', DATA.utilidad_pct);
+    simpleBar('precisionChart', DATA.precision_pct);
+
+    // Experiencia general (pie)
+    (function() {
+      const labels = Object.keys(DATA.experiencia_pct);
+      const data = Object.values(DATA.experiencia_pct);
+      new Chart(document.getElementById('experienciaChart'), {
+        type:'pie',
+        data: { labels, datasets:[{ data }] },
+        options: { ...sharedOpts }
+      });
+    })();
+
+    // Inclusión + Recomendación (apiladas)
+    (function() {
+      const incl = DATA.inclusiva_pct;
+      const reco = DATA.recomendar_pct;
+      const labels = Array.from(new Set([...Object.keys(incl), ...Object.keys(reco)]));
+      const d1 = labels.map(l => incl[l] || 0);
+      const d2 = labels.map(l => reco[l] || 0);
+      new Chart(document.getElementById('incluRecoChart'), {
+        type:'bar',
+        data:{
+          labels,
+          datasets:[
+            { label:'Inclusión percibida (%)', data:d1 },
+            { label:'Recomendación (%)', data:d2 }
+          ]
+        },
+        options:{
+          ...sharedOpts,
+          scales: { y: { beginAtZero:true, max:100, ticks:{ callback:v=>v+'%' } } },
+        }
+      });
+    })();
+
+    // Tag cloud
+    (function() {
+      const wrap = document.querySelector('.tag-cloud');
+      const max = Math.max(...Object.values(DATA.tag_counts), 1);
+      Object.entries(DATA.tag_counts).forEach(([tag, count], i) => {
+        const el = document.createElement('span');
+        const minSize = 14, maxSize = 34;
+        const size = Math.round(minSize + (maxSize-minSize)*(count/max));
+        el.textContent = `${tag} (${count})`;
+        el.style.fontSize = size + 'px';
+        el.style.borderTop = '3px solid var(--brand-' + ((i%5)+1) + ')';
+        wrap.appendChild(el);
+      });
+    })();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
